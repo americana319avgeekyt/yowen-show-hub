@@ -52,7 +52,7 @@
         <span class="badge">Outdoors</span><span class="badge live">On YouTube</span>
         <h3>Hunting Masters</h3>
         <p>Wildlife, tracking, and outdoor skills from the North Maine Woods.</p>
-        <p class="status">Status: Season 1 on YouTube &bull; Season 2 coming soon</p>
+        <p class="status">▶ 9 episodes play right here &bull; Season 2 coming soon</p>
       </div>
     </a>
     <a class="card" href="#games">
@@ -61,7 +61,7 @@
         <span class="badge">Gaming</span>
         <h3>Owen Games</h3>
         <p>AEW, Mario Kart, Pok&eacute;mon, Brookhaven, and more — Owen vs. the controller.</p>
-        <p class="status">Status: Gaming videos &bull; more coming</p>
+        <p class="status">▶ 8 videos play right here</p>
       </div>
     </a>
     <a class="card" href="#bluezara">
@@ -94,6 +94,12 @@
       <p class="status">Season 1 is complete (9 episodes) and is currently in distribution quality control. It is not streaming yet — when it lands somewhere, it'll be announced here first.</p>
     </div>
   </div>
+  <div class="player local-player">
+    <video id="bangor-video" controls preload="metadata" poster="assets/img/bangor-wide.jpg" src="assets/bangor-trailer.mp4"></video>
+    <p class="caption" id="bangor-caption">Bangor, Maine — trailer. Full episodes are in distribution QC, not streaming yet.</p>
+    <p><button class="btn primary" data-bangor="assets/bangor-trailer.mp4|Bangor, Maine — trailer. Full episodes are in distribution QC, not streaming yet.">▶ Trailer</button>
+    <button class="btn" data-bangor="assets/bangor-intro.mp4|Bangor, Maine — proposed intro (30 seconds).">▶ Proposed intro</button></p>
+  </div>
   <h3>Season 1 Episodes</h3>
   <div class="episodes" id="bangor-eps"></div>
 </section>
@@ -105,16 +111,13 @@
       <h2>Hunting Masters</h2>
       <p><span class="badge">Outdoors</span> <span class="badge live">On YouTube</span></p>
       <p>Trail cameras, tracking, and real time in the North Maine Woods. No fake sightings, no made-up events — if the camera didn't see it, we don't claim it.</p>
-      <p class="status">Watch Season 1 on YouTube <a href="https://www.youtube.com/@HuntingMasters" target="_blank" rel="noopener">@HuntingMasters</a> and TikTok @huntingmasters. Season 2 coming soon.</p>
+      <p class="status"><span class="badge live">▶ Press play — episodes play right here</span> Season 2 coming soon.</p>
       <p><a class="btn" href="https://americana319avgeekyt.github.io/Hunting-masters/" target="_blank" rel="noopener">Hunting Masters website</a></p>
     </div>
   </div>
-  <h3>Season 1</h3>
-  <ul class="ep-list">
-    <li><span>S1 E1–E6</span> Season 1 episodes — on YouTube</li>
-    <li><span>S1 E7</span> Square Lake Rd — on YouTube</li>
-    <li><span>S2</span> Season 2 — coming soon</li>
-  </ul>
+  <div class="player" id="hunting-player"></div>
+  <h3>Season 1 — tap an episode to play it</h3>
+  <div class="episodes" id="hunting-eps"></div>
 </section>
 
 <section id="games" class="section show">
@@ -127,8 +130,9 @@
       <p class="status">Gaming videos from the YOwen Studios vault — new sessions drop when they drop.</p>
     </div>
   </div>
-  <h3>Games Played</h3>
-  <ul class="ep-list" id="games-list"></ul>
+  <div class="player" id="games-player"></div>
+  <h3>Videos — tap one to play it</h3>
+  <div class="episodes" id="games-eps"></div>
 </section>
 
 <section id="bluezara" class="section show">
