@@ -69,16 +69,16 @@ episodeRow("hunting-eps", "hunting-player", [
   ["S1A · E2", "Season 1A Episode 2", "5:39", "https://github.com/americana319avgeekyt/yowen-show-hub/releases/download/hub-videos-v2/hunting-s1a-e2.mp4", "assets/img/hunting-s1a-e2.jpg"]
 ]);
 
-// Owen Games — full-quality originals in the hub-videos-v2 release; 4 files still pending.
+// Owen Games — all 8 originals in the hub-videos-v2 release (last 4 via YouTube Studio download Dec 21, 2026).
 episodeRow("games-eps", "games-player", [
   ["GAME", "AEW Battle", "3:59", "https://github.com/americana319avgeekyt/yowen-show-hub/releases/download/hub-videos-v2/games-aew-battle.mp4", "assets/img/games-aew-battle.jpg"],
-  ["GAME", "Brookhaven on Roblox", "19:51", null, null],
-  ["GAME", "Brookhaven on Roblox 2", "27:54", null, null],
-  ["GAME", "Mario Kart 8 for Nintendo Switch", "31:30", null, null],
+  ["GAME", "Brookhaven on Roblox", "19:51", "https://github.com/americana319avgeekyt/yowen-show-hub/releases/download/hub-videos-v2/games-brookhaven-1.mp4", "assets/img/games-brookhaven-1.jpg"],
+  ["GAME", "Brookhaven on Roblox 2", "27:54", "https://github.com/americana319avgeekyt/yowen-show-hub/releases/download/hub-videos-v2/games-brookhaven-2.mp4", "assets/img/games-brookhaven-2.jpg"],
+  ["GAME", "Mario Kart 8 for Nintendo Switch", "31:30", "https://github.com/americana319avgeekyt/yowen-show-hub/releases/download/hub-videos-v2/games-mario-kart-8.mp4", "assets/img/games-mario-kart-8.jpg"],
   ["GAME", "Pokémon Sword for Nintendo Switch", "23:57", "https://github.com/americana319avgeekyt/yowen-show-hub/releases/download/hub-videos-v2/games-pokemon-sword.mp4", "assets/img/games-pokemon-sword.jpg"],
   ["GAME", "Monopoly for Nintendo Switch", "17:10", "https://github.com/americana319avgeekyt/yowen-show-hub/releases/download/hub-videos-v2/games-monopoly.mp4", "assets/img/games-monopoly.jpg"],
   ["GAME", "WWF No Mercy — Music", "2:29", "https://github.com/americana319avgeekyt/yowen-show-hub/releases/download/hub-videos-v2/games-wwf-no-mercy.mp4", "assets/img/games-wwf-no-mercy.jpg"],
-  ["GAME", "Adopt Me on Roblox", "11:34", null, null]
+  ["GAME", "Adopt Me on Roblox", "11:34", "https://github.com/americana319avgeekyt/yowen-show-hub/releases/download/hub-videos-v2/games-adopt-me.mp4", "assets/img/games-adopt-me.jpg"]
 ]);
 const bangorEps = [
   [1, "Bangor vs. Brewer", "The tent goes up on the bridge. Both towns lose their minds."],
