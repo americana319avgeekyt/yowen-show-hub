@@ -1,6 +1,7 @@
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// Self-hosted player: every episode is a local mp4 on this site. No external video embeds
+// Self-hosted player: episode mp4s live in this repo's GitHub Release (hub-videos-v2)
+// at full quality. No YouTube embeds
 // (external video sites are blocked at school), so playback works anywhere this page loads.
 function playLocal(playerId, src, title) {
   const player = document.getElementById(playerId);
@@ -55,28 +56,28 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Enter" && e.target.classList?.contains("playable")) e.target.click();
 });
 
-// Hunting Masters — self-hosted mp4s in assets/hunting/, compressed Dec 19, 2026.
+// Hunting Masters — full-quality mp4s in the hub-videos-v2 release (E1 still local, download blocked).
 episodeRow("hunting-eps", "hunting-player", [
   ["S1 · E1", "Nature's Prank", "5:53", "assets/hunting/e1.mp4", "assets/img/hunting-e1.jpg"],
-  ["S1 · E2", "Deer", "4:10", "assets/hunting/e2.mp4", "assets/img/hunting-e2.jpg"],
-  ["S1 · E3", "Unexpected Finding", "14:47", "assets/hunting/e3.mp4", "assets/img/hunting-e3.jpg"],
-  ["S1 · E4", "Taking Down Madawaska Cam", "15:01", "assets/hunting/e4.mp4", "assets/img/hunting-e4.jpg"],
-  ["S1 · E5", "Lost Footage", "4:03", "assets/hunting/e5.mp4", "assets/img/hunting-e5.jpg"],
-  ["S1 · E6", "Snow", "15:28", "assets/hunting/e6.mp4", "assets/img/hunting-e6.jpg"],
-  ["S1 · E7", "Square Lake Rd", "15:43", "assets/hunting/e7.mp4", "assets/img/hunting-e7.jpg"],
-  ["S1A · E1", "Season 1A Episode 1", "21:08", "assets/hunting/s1a-e1.mp4", "assets/img/hunting-s1a-e1.jpg"],
-  ["S1A · E2", "Season 1A Episode 2", "5:39", "assets/hunting/s1a-e2.mp4", "assets/img/hunting-s1a-e2.jpg"]
+  ["S1 · E2", "Deer", "4:10", "https://github.com/americana319avgeekyt/yowen-show-hub/releases/download/hub-videos-v2/hunting-e2.mp4", "assets/img/hunting-e2.jpg"],
+  ["S1 · E3", "Unexpected Finding", "14:47", "https://github.com/americana319avgeekyt/yowen-show-hub/releases/download/hub-videos-v2/hunting-e3.mp4", "assets/img/hunting-e3.jpg"],
+  ["S1 · E4", "Taking Down Madawaska Cam", "15:01", "https://github.com/americana319avgeekyt/yowen-show-hub/releases/download/hub-videos-v2/hunting-e4.mp4", "assets/img/hunting-e4.jpg"],
+  ["S1 · E5", "Lost Footage", "4:03", "https://github.com/americana319avgeekyt/yowen-show-hub/releases/download/hub-videos-v2/hunting-e5.mp4", "assets/img/hunting-e5.jpg"],
+  ["S1 · E6", "Snow", "15:28", "https://github.com/americana319avgeekyt/yowen-show-hub/releases/download/hub-videos-v2/hunting-e6.mp4", "assets/img/hunting-e6.jpg"],
+  ["S1 · E7", "Square Lake Rd", "15:43", "https://github.com/americana319avgeekyt/yowen-show-hub/releases/download/hub-videos-v2/hunting-e7.mp4", "assets/img/hunting-e7.jpg"],
+  ["S1A · E1", "Season 1A Episode 1", "21:08", "https://github.com/americana319avgeekyt/yowen-show-hub/releases/download/hub-videos-v2/hunting-s1a-e1.mp4", "assets/img/hunting-s1a-e1.jpg"],
+  ["S1A · E2", "Season 1A Episode 2", "5:39", "https://github.com/americana319avgeekyt/yowen-show-hub/releases/download/hub-videos-v2/hunting-s1a-e2.mp4", "assets/img/hunting-s1a-e2.jpg"]
 ]);
 
-// Owen Games — self-hosted where the file is in hand; 4 files still pending download.
+// Owen Games — full-quality originals in the hub-videos-v2 release; 4 files still pending.
 episodeRow("games-eps", "games-player", [
-  ["GAME", "AEW Battle", "3:59", "assets/games/aew-battle.mp4", "assets/img/games-aew-battle.jpg"],
+  ["GAME", "AEW Battle", "3:59", "https://github.com/americana319avgeekyt/yowen-show-hub/releases/download/hub-videos-v2/games-aew-battle.mp4", "assets/img/games-aew-battle.jpg"],
   ["GAME", "Brookhaven on Roblox", "19:51", null, null],
   ["GAME", "Brookhaven on Roblox 2", "27:54", null, null],
   ["GAME", "Mario Kart 8 for Nintendo Switch", "31:30", null, null],
-  ["GAME", "Pokémon Sword for Nintendo Switch", "23:57", "assets/games/pokemon-sword.mp4", "assets/img/games-pokemon-sword.jpg"],
-  ["GAME", "Monopoly for Nintendo Switch", "17:10", "assets/games/monopoly.mp4", "assets/img/games-monopoly.jpg"],
-  ["GAME", "WWF No Mercy — Music", "2:29", "assets/games/wwf-no-mercy.mp4", "assets/img/games-wwf-no-mercy.jpg"],
+  ["GAME", "Pokémon Sword for Nintendo Switch", "23:57", "https://github.com/americana319avgeekyt/yowen-show-hub/releases/download/hub-videos-v2/games-pokemon-sword.mp4", "assets/img/games-pokemon-sword.jpg"],
+  ["GAME", "Monopoly for Nintendo Switch", "17:10", "https://github.com/americana319avgeekyt/yowen-show-hub/releases/download/hub-videos-v2/games-monopoly.mp4", "assets/img/games-monopoly.jpg"],
+  ["GAME", "WWF No Mercy — Music", "2:29", "https://github.com/americana319avgeekyt/yowen-show-hub/releases/download/hub-videos-v2/games-wwf-no-mercy.mp4", "assets/img/games-wwf-no-mercy.jpg"],
   ["GAME", "Adopt Me on Roblox", "11:34", null, null]
 ]);
 const bangorEps = [
@@ -91,7 +92,7 @@ const bangorEps = [
   [9, "The Trapple Watch", "Bonus episode. The Trapple Watch begins."]
 ];
 document.getElementById("bangor-eps").innerHTML = bangorEps.map(([n, t, d]) => `
-  <article class="ep playable" tabindex="0" role="button" data-bangor="assets/bangor/e${n}.mp4|▶ Now playing: Bangor, Maine S1E${n} — ${t} (TV-MA)">
+  <article class="ep playable" tabindex="0" role="button" data-bangor="https://github.com/americana319avgeekyt/yowen-show-hub/releases/download/hub-videos-v2/bangor-e${n}.mp4|▶ Now playing: Bangor, Maine S1E${n} — ${t} (TV-MA)">
     <div class="thumb-wrap">
       <img src="assets/img/bangor-e${n}.jpg" alt="Bangor, Maine S1E${n} still" loading="lazy">
       <span class="play-badge">▶</span>
