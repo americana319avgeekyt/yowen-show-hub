@@ -1,8 +1,43 @@
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // Self-hosted player: episode mp4s live in this repo's GitHub Release (hub-videos-v2)
-// at full quality. No YouTube embeds
-// (external video sites are blocked at school), so playback works anywhere this page loads.
+// at full quality. No YouTube embeds.
+// School filter blocks github.com release downloads (Owen's 2026-12-21 screen
+// recording: player stuck at 0:00, no duration), while github.io itself loads.
+// So: try full quality first, and if it errors or metadata never arrives,
+// fall back to the compressed copy served from this same github.io site.
+const FALLBACKS = {};
+for (let n = 1; n <= 9; n++) FALLBACKS[`bangor-e${n}.mp4`] = `assets/bangor/e${n}.mp4`;
+for (let n = 1; n <= 7; n++) FALLBACKS[`hunting-e${n}.mp4`] = `assets/hunting/e${n}.mp4`;
+FALLBACKS["hunting-s1a-e1.mp4"] = "assets/hunting/s1a-e1.mp4";
+FALLBACKS["hunting-s1a-e2.mp4"] = "assets/hunting/s1a-e2.mp4";
+FALLBACKS["games-aew-battle.mp4"] = "assets/games/aew-battle.mp4";
+FALLBACKS["games-pokemon-sword.mp4"] = "assets/games/pokemon-sword.mp4";
+FALLBACKS["games-monopoly.mp4"] = "assets/games/monopoly.mp4";
+FALLBACKS["games-wwf-no-mercy.mp4"] = "assets/games/wwf-no-mercy.mp4";
+FALLBACKS["games-brookhaven-1.mp4"] = "assets/games/brookhaven-1.mp4";
+FALLBACKS["games-brookhaven-2.mp4"] = "assets/games/brookhaven-2.mp4";
+FALLBACKS["games-mario-kart-8.mp4"] = "assets/games/mario-kart-8.mp4";
+FALLBACKS["games-adopt-me.mp4"] = "assets/games/adopt-me.mp4";
+
+function withFallback(video, src) {
+  const file = src.split("/").pop();
+  const fallback = FALLBACKS[file];
+  if (!fallback || src === fallback) return;
+  let done = false;
+  const swap = () => {
+    if (done) return;
+    done = true;
+    const wasPlaying = !video.paused;
+    video.src = fallback;
+    video.load();
+    if (wasPlaying) video.play().catch(() => {});
+  };
+  video.addEventListener("error", swap, { once: true });
+  const timer = setTimeout(() => { if (video.readyState < 1) swap(); }, 6000);
+  video.addEventListener("loadedmetadata", () => { done = true; clearTimeout(timer); }, { once: true });
+}
+
 function playLocal(playerId, src, title) {
   const player = document.getElementById(playerId);
   player.innerHTML = `
@@ -10,6 +45,7 @@ function playLocal(playerId, src, title) {
       <video controls autoplay playsinline preload="metadata" src="${src}"></video>
     </div>
     <p class="caption">▶ Now playing: ${title}</p>`;
+  withFallback(player.querySelector("video"), src);
   player.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
@@ -44,6 +80,7 @@ document.addEventListener("click", (e) => {
     const [src, caption] = btn.dataset.bangor.split("|");
     const video = document.getElementById("bangor-video");
     video.src = src;
+    withFallback(video, src);
     document.getElementById("bangor-caption").textContent = caption;
     video.scrollIntoView({ behavior: "smooth", block: "center" });
     video.play();
